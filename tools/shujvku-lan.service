@@ -1,0 +1,31 @@
+[Unit]
+Description=Shujvku LAN read-only HTTPS API
+RequiresMountsFor=/srv
+ConditionPathIsMountPoint=/srv
+BindsTo=srv.mount
+After=srv.mount
+
+[Service]
+Type=simple
+User=debian
+Group=debian
+WorkingDirectory=/srv/shujvku
+EnvironmentFile=/srv/shujvku/data/derived/embeddings/lan.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/srv/shujvku/pylib
+ExecStart=/srv/shujvku/venv/bin/python /srv/shujvku/tools/lan_api.py --interface wlan0 --bind-device wlan0 --port 8766 --cert /srv/shujvku/data/derived/embeddings/lan-api.crt --key /srv/shujvku/data/derived/embeddings/lan-api.key --token-env SHUJVKU_TOKEN
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/shujvku/data/derived/embeddings /srv/shujvku-admin/logs
+StandardOutput=append:/srv/shujvku-admin/logs/lan-api.log
+StandardError=append:/srv/shujvku-admin/logs/lan-api.log
+CapabilityBoundingSet=
+LockPersonality=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

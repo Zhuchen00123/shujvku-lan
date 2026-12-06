@@ -1,0 +1,28 @@
+# 本地数据与运行产物
+/data/
+/docs/AGENTS.diff
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.pid
+
+# 凭据与证书
+*.env
+*.key
+*.crt
+*.pem
+cf.env
+lan.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/
